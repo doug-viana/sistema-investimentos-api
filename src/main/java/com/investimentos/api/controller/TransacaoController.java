@@ -7,6 +7,7 @@ import com.investimentos.api.service.TransacaoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/transacoes")
@@ -18,7 +19,7 @@ public class TransacaoController {
     // --- ENDPOINT 1: COMPRAR ATIVO ---
     @PostMapping("/comprar")
     @ResponseStatus(HttpStatus.CREATED)
-    public Transacao comprar(@RequestBody CompraRequest request) {
+    public Transacao comprar(@RequestBody @Valid CompraRequest request) {
         return transacaoService.comprarAtivo(
                 request.clienteId(),
                 request.ticker(),
@@ -30,7 +31,7 @@ public class TransacaoController {
     // --- ENDPOINT 2: VENDER ATIVO ---
     @PostMapping("/vender")
     @ResponseStatus(HttpStatus.CREATED)
-    public Transacao vender(@RequestBody VendaRequest request) {
+    public Transacao vender(@RequestBody @Valid VendaRequest request) {
         return transacaoService.venderAtivo(
                 request.clienteId(),
                 request.ticker(),

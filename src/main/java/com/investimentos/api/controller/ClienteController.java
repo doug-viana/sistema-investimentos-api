@@ -8,6 +8,7 @@ import com.investimentos.api.repository.TransacaoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class ClienteController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Cliente criarCliente(@RequestBody ClienteRequest request) {
+    public Cliente criarCliente(@RequestBody @Valid ClienteRequest request) {
         Cliente cliente = new Cliente();
         cliente.setNome(request.nome());
         cliente.setCpf(request.cpf());
