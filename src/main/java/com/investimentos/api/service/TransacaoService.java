@@ -23,30 +23,58 @@ public class TransacaoService {
     @Transactional
     public Transacao comprarAtivo(Long clienteId, String ticker, BigDecimal quantidade, BigDecimal precoUnitario) {
 
-        // 1. Busca o cliente e o ativo no banco
         Cliente cliente = clienteRepository.findById(clienteId)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado com o ID: " + clienteId));
 
         Ativo ativo = ativoRepository.findByTicker(ticker)
                 .orElseThrow(() -> new RuntimeException("Ativo não encontrado com o Ticker: " + ticker));
 
-        // 2. Calcula o custo total (Quantidade x Preço Unitário)
         BigDecimal valorTotalCompra = quantidade.multiply(precoUnitario);
 
-        // 3. Valida o saldo (compareTo retorna -1 se o saldo for menor que o valor da compra)
         if (cliente.getSaldoCaixa().compareTo(valorTotalCompra) < 0) {
             throw new RuntimeException("Saldo insuficiente. Saldo atual: " + cliente.getSaldoCaixa());
         }
 
-        // 4. Subtrai o valor do saldo do cliente e atualiza no banco
         cliente.setSaldoCaixa(cliente.getSaldoCaixa().subtract(valorTotalCompra));
         clienteRepository.save(cliente);
 
-        // 5. Registra a operação na Tabela Fato (histórico perfeito para o Power BI)
         Transacao transacao = new Transacao();
         transacao.setCliente(cliente);
         transacao.setAtivo(ativo);
         transacao.setOperacao(Transacao.TipoOperacao.COMPRA);
+        transacao.setQuantidade(quantidade);
+        transacao.setPrecoUnitario(precoUnitario);
+
+        return transacaoRepository.save(transacao);
+    }
+
+    @Transactional
+    public Transacao venderAtivo(Long clienteId, String ticker, BigDecimal quantidade, BigDecimal precoUnitario) {
+
+        Cliente cliente = clienteRepository.findById(clienteId)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado com o ID: " + clienteId));
+
+        Ativo ativo = ativoRepository.findByTicker(ticker)
+                .orElseThrow(() -> new RuntimeException("Ativo não encontrado com o Ticker: " + ticker));
+
+        // Busca a soma diretamente do banco de dados para evitar sobrecarga de memória
+        BigDecimal totalComprado = transacaoRepository.somarComprasPorClienteEAtivo(clienteId, ticker);
+        BigDecimal totalVendido = transacaoRepository.somarVendasPorClienteEAtivo(clienteId, ticker);
+        BigDecimal saldoAtivo = totalComprado.subtract(totalVendido);
+
+        if (saldoAtivo.compareTo(quantidade) < 0) {
+            throw new RuntimeException("Quantidade insuficiente de ativos para venda. Você possui: " + saldoAtivo);
+        }
+
+        // Adiciona o valor da venda ao saldo do cliente
+        BigDecimal valorTotalVenda = quantidade.multiply(precoUnitario);
+        cliente.setSaldoCaixa(cliente.getSaldoCaixa().add(valorTotalVenda));
+        clienteRepository.save(cliente);
+
+        Transacao transacao = new Transacao();
+        transacao.setCliente(cliente);
+        transacao.setAtivo(ativo);
+        transacao.setOperacao(Transacao.TipoOperacao.VENDA);
         transacao.setQuantidade(quantidade);
         transacao.setPrecoUnitario(precoUnitario);
 
