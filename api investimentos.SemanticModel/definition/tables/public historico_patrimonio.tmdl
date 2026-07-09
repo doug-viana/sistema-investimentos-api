@@ -1,0 +1,82 @@
+table 'public historico_patrimonio'
+	lineageTag: c0647d03-a548-489b-a509-9220c2c9fdbd
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b539004-118c-47fb-a047-4f605de16334
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_referencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a49047e7-ee3a-4880-83f3-538484c42269
+		summarizeBy: none
+		sourceColumn: data_referencia
+
+		variation Variation
+			isDefault
+			relationship: 2745ea9b-7173-4713-842f-66a9934d8679
+			defaultHierarchy: LocalDateTable_f3b8331e-6c79-4839-88ac-011ff51be78e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column patrimonio_total
+		dataType: double
+		lineageTag: ec89abab-0c99-4434-823c-1e79eee549b2
+		summarizeBy: sum
+		sourceColumn: patrimonio_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column saldo_caixa
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: d8cfa3a5-a871-425e-b841-fa63c06e12e7
+		summarizeBy: sum
+		sourceColumn: saldo_caixa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column valor_total_ativos
+		dataType: double
+		lineageTag: 6c5e8734-27f7-4133-bd63-316a5bc35d4a
+		summarizeBy: sum
+		sourceColumn: valor_total_ativos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: dee39512-e15a-4181-b0e4-5a6ae0f85bc2
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public historico_patrimonio' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "investimentos_db"),
+				    public_historico_patrimonio = Fonte{[Schema="public",Item="historico_patrimonio"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(public_historico_patrimonio,{{"saldo_caixa", Currency.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

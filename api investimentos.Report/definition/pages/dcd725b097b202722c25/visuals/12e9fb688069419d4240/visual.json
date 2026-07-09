@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "12e9fb688069419d4240",
+  "position": {
+    "x": 358.87850467289718,
+    "y": 227.28971962616822,
+    "z": 2000,
+    "height": 228.48598130841123,
+    "width": 921.12149532710282,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public ativo"
+                    }
+                  },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "public ativo.ticker",
+              "nativeQueryRef": "ticker",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public transacao"
+                    }
+                  },
+                  "Property": "Volume Negociado"
+                }
+              },
+              "queryRef": "public transacao.Volume Negociado",
+              "nativeQueryRef": "Volume Negociado"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public transacao"
+                  }
+                },
+                "Property": "Volume Negociado"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "02c6775dd71947043491",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public ativo"
+              }
+            },
+            "Property": "ticker"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5c8cf86a0e7d02b69073",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public transacao"
+              }
+            },
+            "Property": "Volume Negociado"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

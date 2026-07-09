@@ -1,0 +1,77 @@
+table 'public cliente'
+	lineageTag: 378dc4a7-e5cc-4cb1-b0a6-9cb68b07e684
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: aa6eb6c7-b189-466f-8f8f-1808e312da96
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_atualizacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f69533cd-f66e-4c83-ac56-ac9e739eb48f
+		summarizeBy: none
+		sourceColumn: data_atualizacao
+
+		variation Variation
+			isDefault
+			relationship: 98dfd8b7-932b-4e06-8a91-040e518931ec
+			defaultHierarchy: LocalDateTable_09229fb5-1fd7-4a45-936a-fde3997919ca.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_criacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 07fa1d32-8ee3-4671-83dd-bd9b0a9a0f44
+		summarizeBy: none
+		sourceColumn: data_criacao
+
+		variation Variation
+			isDefault
+			relationship: fd888dfe-fe5d-4144-973c-5eee6495648e
+			defaultHierarchy: LocalDateTable_c1415ff9-8a1e-4b29-8794-3837e0a62d34.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpf
+		dataType: string
+		lineageTag: 624a8a31-f9d7-47f9-b644-e9e8929d9cc9
+		summarizeBy: none
+		sourceColumn: cpf
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 404820c7-a0a8-4d8b-8fcf-bb9169786f00
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column saldo_caixa
+		dataType: double
+		lineageTag: 19e9413f-de7a-42a0-8944-24ea00eefb9a
+		summarizeBy: sum
+		sourceColumn: saldo_caixa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public cliente' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "investimentos_db"),
+				    public_cliente = Fonte{[Schema="public",Item="cliente"]}[Data]
+				in
+				    public_cliente
+
+	annotation PBI_ResultType = Table
+

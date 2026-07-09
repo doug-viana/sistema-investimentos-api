@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "971e0a60e3d4882aef98",
+  "position": {
+    "x": 358.87850467289718,
+    "y": 455.77570093457945,
+    "z": 3000,
+    "height": 264.37383177570092,
+    "width": 394.76635514018693,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public transacao"
+                    }
+                  },
+                  "Property": "operacao"
+                }
+              },
+              "queryRef": "public transacao.operacao",
+              "nativeQueryRef": "operacao",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public transacao"
+                    }
+                  },
+                  "Property": "Volume Negociado"
+                }
+              },
+              "queryRef": "public transacao.Volume Negociado",
+              "nativeQueryRef": "Volume Negociado"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public transacao"
+                  }
+                },
+                "Property": "Volume Negociado"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b4e839171cfef141288c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public transacao"
+              }
+            },
+            "Property": "operacao"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7a414b54b851c0d940e5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public transacao"
+              }
+            },
+            "Property": "Volume Negociado"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

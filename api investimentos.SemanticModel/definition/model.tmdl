@@ -1,0 +1,29 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public ativo","public cliente","public historico_patrimonio","public transacao"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public ativo'
+ref table DateTableTemplate_40359b55-8f5f-416f-868e-47b9411dd9ae
+ref table LocalDateTable_34d9ba35-8174-4ec9-a637-c863374f5030
+ref table LocalDateTable_9090ebff-64f6-47da-a3bc-81df573d2d33
+ref table 'public cliente'
+ref table LocalDateTable_09229fb5-1fd7-4a45-936a-fde3997919ca
+ref table LocalDateTable_c1415ff9-8a1e-4b29-8794-3837e0a62d34
+ref table 'public historico_patrimonio'
+ref table LocalDateTable_f3b8331e-6c79-4839-88ac-011ff51be78e
+ref table 'public transacao'
+ref table LocalDateTable_08610526-9dfe-43b4-939b-c0bd7be7435c
+ref table LocalDateTable_c8190afe-24a2-4e90-a075-0b4b32cab85e
+
+ref cultureInfo pt-BR
+

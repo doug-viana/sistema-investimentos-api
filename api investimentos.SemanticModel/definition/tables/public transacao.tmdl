@@ -1,0 +1,106 @@
+table 'public transacao'
+	lineageTag: 86639c21-6a0b-4e54-98f1-3734e0e0ea37
+
+	measure 'Volume Negociado' = SUMX('public transacao', 'public transacao'[quantidade] * 'public transacao'[preco_unitario])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: aa1b77fd-fa92-483e-b4ff-3798926299f5
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bc35c8a-5d63-4056-b98c-9b3958ebc4c4
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_atualizacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: efa9c414-13ae-4ecd-9ea3-ce3b814c87ed
+		summarizeBy: none
+		sourceColumn: data_atualizacao
+
+		variation Variation
+			isDefault
+			relationship: eaa9f950-cd5e-4aac-8f28-d1b6170b1052
+			defaultHierarchy: LocalDateTable_08610526-9dfe-43b4-939b-c0bd7be7435c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_criacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2d10df53-bf39-45bf-b07f-060a962d2636
+		summarizeBy: none
+		sourceColumn: data_criacao
+
+		variation Variation
+			isDefault
+			relationship: 2999d64b-900e-4f94-96fb-16550067f347
+			defaultHierarchy: LocalDateTable_c8190afe-24a2-4e90-a075-0b4b32cab85e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column operacao
+		dataType: string
+		lineageTag: c5e0d2af-fe37-41a8-8384-ac10325b0bce
+		summarizeBy: none
+		sourceColumn: operacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_unitario
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 236df4e5-ed52-429e-a9cf-5aa951631b7a
+		summarizeBy: sum
+		sourceColumn: preco_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column quantidade
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: c52556af-fb4b-4a6b-89c6-046ddf37915c
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column ativo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 24e63325-4149-4cb6-bf05-bcceca32e44b
+		summarizeBy: none
+		sourceColumn: ativo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7173299c-d5e0-4194-aa5a-ffbd2b180ad5
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public transacao' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "investimentos_db"),
+				    public_transacao = Fonte{[Schema="public",Item="transacao"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(public_transacao,{{"preco_unitario", Currency.Type}, {"quantidade", Currency.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -27,12 +27,12 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // 2. Captura os erros de Validação do @Valid (Ex: "A quantidade deve ser maior que zero")
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErroPadrao handleValidationExceptions(MethodArgumentNotValidException ex, HttpServletRequest request) {
 
-        // Mapeia todos os campos que falharam na validação
+
         List<ErroPadrao.CampoInvalido> errosDeCampo = ex.getBindingResult()
                 .getFieldErrors()
                 .stream()

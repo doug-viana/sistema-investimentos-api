@@ -1,0 +1,75 @@
+table 'public ativo'
+	lineageTag: 5717feb3-28bc-4188-824c-6057fb59130a
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 826a364e-fee3-43e6-8f11-54f349281306
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_atualizacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 44f19e19-7bd2-4102-8a34-586183c31695
+		summarizeBy: none
+		sourceColumn: data_atualizacao
+
+		variation Variation
+			isDefault
+			relationship: b2ce86d2-0a45-4fc0-9b58-819aea17447c
+			defaultHierarchy: LocalDateTable_34d9ba35-8174-4ec9-a637-c863374f5030.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_criacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ccd995f4-19a2-45a1-a8b3-fed379ce08ea
+		summarizeBy: none
+		sourceColumn: data_criacao
+
+		variation Variation
+			isDefault
+			relationship: 61431c95-d5b3-497e-ae68-0ebcdebd39eb
+			defaultHierarchy: LocalDateTable_9090ebff-64f6-47da-a3bc-81df573d2d33.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: ff146cb9-e5af-4ae7-93ac-18a95b578b0d
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticker
+		dataType: string
+		lineageTag: 437b7d3f-f490-47bb-8bfa-8b18de61eb1e
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 1bd62f64-ea38-45a1-9cb5-cfafa039cfcb
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public ativo' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "investimentos_db"),
+				    public_ativo = Fonte{[Schema="public",Item="ativo"]}[Data]
+				in
+				    public_ativo
+
+	annotation PBI_ResultType = Table
+

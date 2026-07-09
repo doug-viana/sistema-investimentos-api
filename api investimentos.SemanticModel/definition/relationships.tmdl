@@ -1,0 +1,59 @@
+relationship b2ce86d2-0a45-4fc0-9b58-819aea17447c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public ativo'.data_atualizacao
+	toColumn: LocalDateTable_34d9ba35-8174-4ec9-a637-c863374f5030.Date
+
+relationship 61431c95-d5b3-497e-ae68-0ebcdebd39eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public ativo'.data_criacao
+	toColumn: LocalDateTable_9090ebff-64f6-47da-a3bc-81df573d2d33.Date
+
+relationship 98dfd8b7-932b-4e06-8a91-040e518931ec
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public cliente'.data_atualizacao
+	toColumn: LocalDateTable_09229fb5-1fd7-4a45-936a-fde3997919ca.Date
+
+relationship fd888dfe-fe5d-4144-973c-5eee6495648e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public cliente'.data_criacao
+	toColumn: LocalDateTable_c1415ff9-8a1e-4b29-8794-3837e0a62d34.Date
+
+relationship 2745ea9b-7173-4713-842f-66a9934d8679
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public historico_patrimonio'.data_referencia
+	toColumn: LocalDateTable_f3b8331e-6c79-4839-88ac-011ff51be78e.Date
+
+relationship eaa9f950-cd5e-4aac-8f28-d1b6170b1052
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public transacao'.data_atualizacao
+	toColumn: LocalDateTable_08610526-9dfe-43b4-939b-c0bd7be7435c.Date
+
+relationship 2999d64b-900e-4f94-96fb-16550067f347
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public transacao'.data_criacao
+	toColumn: LocalDateTable_c8190afe-24a2-4e90-a075-0b4b32cab85e.Date
+
+relationship c0f22b62-6a17-4230-a114-4760eb9d25cb
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'public historico_patrimonio'.cliente_id
+	toColumn: 'public cliente'.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 17537ee1-9ae0-4183-91fc-35b189462185
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'public transacao'.ativo_id
+	toColumn: 'public ativo'.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship db5d287c-91ee-48ce-bbd4-8731d50f7849
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'public transacao'.cliente_id
+	toColumn: 'public cliente'.id
+
+	annotation PBI_IsFromSource = FS
+

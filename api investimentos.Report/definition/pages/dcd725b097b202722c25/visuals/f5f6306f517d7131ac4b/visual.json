@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "f5f6306f517d7131ac4b",
+  "position": {
+    "x": 0,
+    "y": 360.63492063492066,
+    "z": 0,
+    "height": 358.941798941799,
+    "width": 358.941798941799,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public transacao"
+                    }
+                  },
+                  "Property": "Volume Negociado"
+                }
+              },
+              "queryRef": "public transacao.Volume Negociado",
+              "nativeQueryRef": "Volume Negociado"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public transacao"
+                  }
+                },
+                "Property": "Volume Negociado"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "13a5dc054ccc5de20157",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public transacao"
+              }
+            },
+            "Property": "Volume Negociado"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
